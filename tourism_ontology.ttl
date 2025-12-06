@@ -1,0 +1,150 @@
+@prefix : <http://www.semanticweb.org/groupX/tourism#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/groupX/tourism> .
+
+<http://www.semanticweb.org/groupX/tourism> rdf:type owl:Ontology .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/groupX/tourism#visits
+:visits rdf:type owl:ObjectProperty ;
+        rdfs:domain :Tourist ;
+        rdfs:range :Destination .
+
+###  http://www.semanticweb.org/groupX/tourism#staysAt
+:staysAt rdf:type owl:ObjectProperty ;
+         rdfs:domain :Tourist ;
+         rdfs:range :Accommodation .
+
+###  http://www.semanticweb.org/groupX/tourism#participatesIn
+:participatesIn rdf:type owl:ObjectProperty ;
+                rdfs:domain :Tourist ;
+                rdfs:range :Activity .
+
+###  http://www.semanticweb.org/groupX/tourism#locatedIn
+:locatedIn rdf:type owl:ObjectProperty ;
+           rdfs:domain :Service ;
+           rdfs:range :Destination .
+
+###  http://www.semanticweb.org/groupX/tourism#hasReview
+:hasReview rdf:type owl:ObjectProperty ;
+           rdfs:domain :Tourist ;
+           rdfs:range :Review .
+
+###  http://www.semanticweb.org/groupX/tourism#reviewFor
+:reviewFor rdf:type owl:ObjectProperty ;
+           rdfs:domain :Review ;
+           rdfs:range :Service .
+
+###  http://www.semanticweb.org/groupX/tourism#bestDuring
+:bestDuring rdf:type owl:ObjectProperty ;
+            rdfs:domain :Activity ;
+            rdfs:range :Season .
+
+#################################################################
+#    Datatype Properties
+#################################################################
+
+###  http://www.semanticweb.org/groupX/tourism#hasName
+:hasName rdf:type owl:DatatypeProperty ;
+         rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/groupX/tourism#hasBudget
+:hasBudget rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Tourist ;
+           rdfs:range xsd:float .
+
+###  http://www.semanticweb.org/groupX/tourism#hasAge
+:hasAge rdf:type owl:DatatypeProperty ;
+        rdfs:domain :Tourist ;
+        rdfs:range xsd:int .
+
+###  http://www.semanticweb.org/groupX/tourism#hasCost
+:hasCost rdf:type owl:DatatypeProperty ;
+         rdfs:domain :Service ;
+         rdfs:range xsd:float .
+
+###  http://www.semanticweb.org/groupX/tourism#hasRating
+:hasRating rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Review ;
+           rdfs:range xsd:int .
+
+###  http://www.semanticweb.org/groupX/tourism#description
+:description rdf:type owl:DatatypeProperty ;
+             rdfs:range xsd:string .
+
+###  http://www.semanticweb.org/groupX/tourism#temperatureAverage
+:temperatureAverage rdf:type owl:DatatypeProperty ;
+                    rdfs:domain :Season ;
+                    rdfs:range xsd:int .
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/groupX/tourism#Tourist
+:Tourist rdf:type owl:Class ;
+         owl:disjointWith :Destination , :Service , :Review , :Season .
+
+###  http://www.semanticweb.org/groupX/tourism#Destination
+:Destination rdf:type owl:Class ;
+             owl:disjointWith :Service , :Review , :Season .
+
+###  http://www.semanticweb.org/groupX/tourism#City
+:City rdf:type owl:Class ;
+      rdfs:subClassOf :Destination .
+
+###  http://www.semanticweb.org/groupX/tourism#Country
+:Country rdf:type owl:Class ;
+         rdfs:subClassOf :Destination .
+
+###  http://www.semanticweb.org/groupX/tourism#Service
+:Service rdf:type owl:Class ;
+         owl:disjointWith :Review , :Season .
+
+###  http://www.semanticweb.org/groupX/tourism#Accommodation
+:Accommodation rdf:type owl:Class ;
+               rdfs:subClassOf :Service .
+
+###  http://www.semanticweb.org/groupX/tourism#Hotel
+:Hotel rdf:type owl:Class ;
+       rdfs:subClassOf :Accommodation .
+
+###  http://www.semanticweb.org/groupX/tourism#Resort
+:Resort rdf:type owl:Class ;
+        rdfs:subClassOf :Accommodation .
+
+###  http://www.semanticweb.org/groupX/tourism#Activity
+:Activity rdf:type owl:Class ;
+          rdfs:subClassOf :Service .
+
+###  http://www.semanticweb.org/groupX/tourism#AdventureActivity
+:AdventureActivity rdf:type owl:Class ;
+                   rdfs:subClassOf :Activity .
+
+###  http://www.semanticweb.org/groupX/tourism#CulturalActivity
+:CulturalActivity rdf:type owl:Class ;
+                  rdfs:subClassOf :Activity .
+
+###  http://www.semanticweb.org/groupX/tourism#Review
+:Review rdf:type owl:Class ;
+        owl:disjointWith :Season ;
+        rdfs:subClassOf [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasRating ;
+                          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                          owl:onDataRange xsd:int
+                        ] .
+
+###  http://www.semanticweb.org/groupX/tourism#Season
+:Season rdf:type owl:Class .
+
+#################################################################
+#    General Constraints
+#################################################################
+# Note: Some disjoints are handled in class definitions above.
